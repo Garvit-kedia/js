@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button id="location">Get geo loacation</button>
+    <div id="yourlocation"></div>
+    <script>
+        let your=document.getElementById('yourlocation')
+        let loacation=document.getElementById('location')
+        function getlocation(positon){
+            your.innerText=positon.coords.latitude
+            console.log(positon);
+            
+        }
+        function unable(){
+            your.innerText=`unable to fetch`
+        }
+        loacation.addEventListener('click',async ()=>{
+            navigator.geolocation.getCurrentPosition(getlocation,unable)
+        })
+
+    </script>
+    
+</body>
+</html>

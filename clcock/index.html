@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div>
+        <h1 id="time"></h1>
+    </div>
+    <div><button>stop time</button></div>
+    <script>
+        let time=document.getElementById('time')
+        function gettime(){
+            let date=new Date()
+            console.log(date);
+            
+            time.innerText=`${date.getHours()}:${date.getMinutes()}:${date.getSeconds()}:${date.getMilliseconds()}`
+        }
+        let interval=setInterval(gettime,1000)
+        let stoptime=document.querySelector('button')
+        stoptime.addEventListener('click',()=>{
+            clearInterval(interval)
+        })
+
+    </script>
+    
+</body>
+</html>
